@@ -23,7 +23,7 @@ import { t } from './i18n.js'
 import { ESCAPE_PRIORITY, useEscape } from './overlay-hooks.js'
 import { ApprovalSettings } from './approval-settings.js'
 import { BotConnectors } from './bot-connectors.js'
-import { InlineText, SettingCard as Card, SettingRow, Switch, SwitchRow } from './ui/controls.js'
+import { InlineText, SettingCard as Card, SettingRow, SettingSection, Switch, SwitchRow } from './ui/controls.js'
 
 export { Card, InlineText, Switch, SwitchRow }
 
@@ -201,6 +201,63 @@ export function deleteConsequences(bot, roster) {
   return [t('{names} will have no admin.', { names: orphaned.map(room => room.name).join(', ') })]
 }
 
+function openVikingStatusLabel(status) {
+  switch (status) {
+    case 'unconfigured': return t('OpenViking provisioning is not configured for this Bot.')
+    case 'unbound': return t('Unbound')
+    case 'bound': return t('Bound')
+    case 'needs-manual-binding': return t('This user already exists and its key must be bound manually.')
+    case 'conflict': return t('The stored key conflicts with the configured user.')
+    case 'project-changed': return t('The project changed. Refresh and confirm the new project.')
+    case 'credential-store-readonly': return t('The credential store is read-only.')
+    case 'credential-unreadable':
+    case 'credential-store-unreadable':
+    case 'unreadable': return t('Could not read the OpenViking credential store.')
+    case 'admin-credential-unavailable': return t('The OpenViking admin credential is unavailable.')
+    case 'verification-unavailable':
+    case 'stored-unverified': return t('The binding could not be verified. Refresh to check again.')
+    default: return t('Could not complete the OpenViking request.')
+  }
+}
+
+function OpenVikingSettings({ botId, actions, readOnly }) {
+  const [view, setView] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const load = actions.openVikingSettings
+  useEffect(() => {
+    let active = true
+    if (!readOnly && load) void load(botId).then(result => {
+      if (active) setView(result)
+    }).catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [botId, load, readOnly])
+
+  if (readOnly || !load || (!view && !failed)) return null
+  async function request(bind) {
+    if (busy) return
+    setBusy(true)
+    setFailed(false)
+    try {
+      setView(await (bind ? actions.bindOpenViking(botId, view.projectId) : load(botId)))
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const refresh = h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => void request(false) }, t('Refresh'))
+  return h(SettingSection, { title: 'OpenViking', action: refresh },
+    view?.projectId ? h(SettingRow, { label: t('Project'), hint: view.projectId }) : null,
+    view?.user ? h(SettingRow, { label: t('OpenViking user'), hint: view.user }) : null,
+    h(SettingRow, { label: t('Binding status') },
+      h('span', { className: 'bt-set-hint', role: 'status' },
+        busy ? t('Working…') : openVikingStatusLabel(failed ? undefined : view?.status))),
+    view?.status === 'unbound' && !failed ? h(SettingRow, { label: t('Create the user and store its key in DS Bot.') },
+      h('button', { type: 'button', className: 'bt-send bt-soft-sm', disabled: busy, onClick: () => void request(true) }, t('Create and bind'))) : null)
+}
+
 // A Bot's settings as grouped cards: who it is (avatar, name, label), what it runs on
 // (model), what it does (instructions), its memory and tasks, its Main Bot role, its
 // sidebar place, and copies.
@@ -289,6 +346,7 @@ export function BotSettingsForm({ bot, roster, actions, run }) {
       h(Row, { label: t('What this Bot does'), hint: t('Its job on the team. Part of the Bot\'s system prompt.'), stack: true },
         h(InlineText, { label: t('Instructions'), value: bot.instructions, multiline: true, disabled: readOnly, placeholder: t('What this Bot is responsible for…'), onSave: instructions => save({ instructions }) }))),
     h(BotCapabilitiesCard, { bot, roster, actions, run, Card, disabled: readOnly }),
+    h(OpenVikingSettings, { key: bot.id, botId: bot.id, actions, readOnly }),
     h(BotComputerCard, { bot, roster, actions, run, Card, Row, disabled: readOnly }),
     roster.memory === false ? null : h(MemoryCard, { bot, actions }),
     h(BotSchedules, { bot, roster, actions }),

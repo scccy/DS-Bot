@@ -733,6 +733,21 @@ export function install(rt) {
   registerChannelRoutes('cloud-auth', cloudAuthRoutes(rt))
   registerChannelRoutes('phone', phoneRoutes(rt))
   registerChannelRoutes('parts', partsRoutes(rt))
+  const openVikingSettings = ({ body, signal, remote, readOnly }, bind) => {
+    if (remote || readOnly !== undefined) {
+      if (!bind) return null
+      throw Object.assign(new Error('OpenViking binding is available on this computer.'), { code: 'bot/refused' })
+    }
+    const { botId, projectId } = body
+    if (typeof botId !== 'string' || rt.botOf(botId) === undefined) throw invalid('Choose an existing Bot.')
+    if (bind && (typeof projectId !== 'string' || !projectId)) throw invalid('Confirm the OpenViking project.')
+    const handle = rt.plugins.getActiveMount('plugin:dsbot-viking-memory')?.handle
+    return handle?.openVikingSettings?.({ botId, projectId, bind, signal }) ?? null
+  }
+  registerChannelRoutes('openviking', {
+    'openviking-settings': { readOnly: true, handler: request => openVikingSettings(request, false) },
+    'openviking-bind': { handler: request => openVikingSettings(request, true) },
+  })
 
   const modelRequests = { approvalModel: 0, defaultBotModel: 0, memoryReviewModel: 0 }
 

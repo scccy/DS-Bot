@@ -430,6 +430,38 @@ test('pilot diagnostics and telemetry routes dispatch through the registry with 
   }
 })
 
+test('OpenViking settings dispatch only for an existing Bot in the local writable window', async (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'dsb-openviking-settings-'))
+  writeFileSync(join(home, 'state.json'), JSON.stringify(TEAM))
+  const { ctx, rt, call } = openRuntime(home)
+  t.after(async () => { await ctx.dispose(); rmSync(home, { recursive: true, force: true, maxRetries: 5 }) })
+  const target = { botId: 'm1' }
+  const confirmation = { ...target, projectId: 'project-a' }
+  assert.deepEqual(await call('openviking-settings', target), { ok: true, value: null })
+
+  const requests = []
+  rt.plugins.getActiveMount = id => {
+    assert.equal(id, 'plugin:dsbot-viking-memory')
+    return { handle: { openVikingSettings(request) {
+      requests.push(request)
+      return { projectId: 'project-a', user: 'project-a-bot', status: request.bind ? 'bound' : 'unbound' }
+    } } }
+  }
+  assert.deepEqual((await call('openviking-settings', target)).value, { projectId: 'project-a', user: 'project-a-bot', status: 'unbound' })
+  assert.equal((await call('openviking-bind', confirmation)).value.status, 'bound')
+  assert.equal((await call('openviking-bind', target)).error.code, 'bot/invalid')
+  assert.equal((await call('openviking-bind', { ...confirmation, botId: 'missing' })).error.code, 'bot/invalid')
+  assert.deepEqual(await rt.channelCall('openviking-settings', target, undefined, true), { ok: true, value: null })
+  assert.equal((await rt.channelCall('openviking-bind', confirmation, undefined, true)).error.code, 'bot/refused')
+  rt.readOnly = () => 'The team is open elsewhere'
+  assert.deepEqual(await call('openviking-settings', target), { ok: true, value: null })
+  assert.equal((await call('openviking-bind', confirmation)).error.code, 'bot/read-only')
+  assert.deepEqual(requests.map(({ botId, projectId, bind }) => ({ botId, projectId, bind })), [
+    { botId: 'm1', projectId: undefined, bind: false },
+    { botId: 'm1', projectId: 'project-a', bind: true },
+  ])
+})
+
 test('runtime rt.registerChannelRoutes enforces collisions, read-only policy, and errorCode mapping', async (t) => {
   const home = mkdtempSync(join(tmpdir(), 'dsb-registry-rt-'))
   const { ctx, rt, call } = openRuntime(home)

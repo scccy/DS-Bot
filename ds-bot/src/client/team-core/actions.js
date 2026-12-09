@@ -592,6 +592,8 @@ export function teamActions({ call, after, partFor, roster, ui, live, cards, hel
     deleteCapability: name => after(call('capability-delete', { name })),
     approveCapability: name => after(call('capability-approve', { name })),
     setBotCapability: (botId, name, attached, mode = 'always') => after(call('bot-capability', { botId, name, attached, mode })),
+    openVikingSettings: botId => call('openviking-settings', { botId }),
+    bindOpenViking: (botId, projectId) => call('openviking-bind', { botId, projectId }),
     pluginsList: (refresh = false) => call('plugins-list', { refresh }),
     pluginsCatalogRefresh: () => call('plugins-catalog-refresh', {}),
     pluginsInstall: body => after(call('plugins-install', body)),

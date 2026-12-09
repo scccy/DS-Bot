@@ -1,6 +1,22 @@
 // Simplified Chinese (zh) localization for DS Bot client and host messages.
 
 export const ZH = {
+  'OpenViking provisioning is not configured for this Bot.': '此 Bot 未配置 OpenViking 开户。',
+  'Project': '项目',
+  'OpenViking user': 'OpenViking 用户',
+  'Binding status': '绑定状态',
+  'Unbound': '未绑定',
+  'Bound': '已绑定',
+  'This user already exists and its key must be bound manually.': '该用户已存在，请手动绑定它的 Key。',
+  'The stored key conflicts with the configured user.': '已存储的 Key 与配置的用户不匹配。',
+  'The project changed. Refresh and confirm the new project.': '项目已变更，请刷新后确认新项目。',
+  'The credential store is read-only.': '凭据存储为只读。',
+  'Could not read the OpenViking credential store.': '无法读取 OpenViking 凭据。',
+  'The OpenViking admin credential is unavailable.': 'OpenViking 管理凭据不可用。',
+  'The binding could not be verified. Refresh to check again.': '暂时无法验证绑定，请刷新重查。',
+  'Could not complete the OpenViking request.': '无法完成 OpenViking 操作。',
+  'Create the user and store its key in DS Bot.': '创建用户并将 Key 保存到 DS Bot。',
+  'Create and bind': '创建并绑定',
   'Starting': '正在启动',
   'Ended': '已结束',
   'View {name}’s group activity': '查看 {name} 的群活动',

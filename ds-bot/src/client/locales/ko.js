@@ -1,6 +1,22 @@
 // Korean (ko) localization for DS Bot client and DSH settings namespaces.
 
 export const KO = {
+  'OpenViking provisioning is not configured for this Bot.': '이 Bot에 OpenViking 프로비저닝이 설정되어 있지 않습니다.',
+  'Project': '프로젝트',
+  'OpenViking user': 'OpenViking 사용자',
+  'Binding status': '연결 상태',
+  'Unbound': '연결되지 않음',
+  'Bound': '연결됨',
+  'This user already exists and its key must be bound manually.': '이 사용자는 이미 존재합니다. 키를 수동으로 연결해야 합니다.',
+  'The stored key conflicts with the configured user.': '저장된 키가 설정된 사용자와 일치하지 않습니다.',
+  'The project changed. Refresh and confirm the new project.': '프로젝트가 변경되었습니다. 새로고침하고 새 프로젝트를 확인하세요.',
+  'The credential store is read-only.': '자격 증명 저장소가 읽기 전용입니다.',
+  'Could not read the OpenViking credential store.': 'OpenViking 자격 증명을 읽을 수 없습니다.',
+  'The OpenViking admin credential is unavailable.': 'OpenViking 관리자 자격 증명을 사용할 수 없습니다.',
+  'The binding could not be verified. Refresh to check again.': '연결을 확인할 수 없습니다. 새로고침하여 다시 확인하세요.',
+  'Could not complete the OpenViking request.': 'OpenViking 요청을 완료할 수 없습니다.',
+  'Create the user and store its key in DS Bot.': '사용자를 만들고 키를 DS Bot에 저장합니다.',
+  'Create and bind': '생성 및 연결',
   'Starting': '시작 중',
   'Ended': '종료됨',
   'View {name}’s group activity': '{name}의 그룹 활동 보기',

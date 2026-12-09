@@ -49,6 +49,22 @@ var ZH, HOST_ERRORS, HOST_ZH;
 var init_zh = __esm({
   "src/client/locales/zh.js"() {
     ZH = {
+      "OpenViking provisioning is not configured for this Bot.": "此 Bot 未配置 OpenViking 开户。",
+      "Project": "项目",
+      "OpenViking user": "OpenViking 用户",
+      "Binding status": "绑定状态",
+      "Unbound": "未绑定",
+      "Bound": "已绑定",
+      "This user already exists and its key must be bound manually.": "该用户已存在，请手动绑定它的 Key。",
+      "The stored key conflicts with the configured user.": "已存储的 Key 与配置的用户不匹配。",
+      "The project changed. Refresh and confirm the new project.": "项目已变更，请刷新后确认新项目。",
+      "The credential store is read-only.": "凭据存储为只读。",
+      "Could not read the OpenViking credential store.": "无法读取 OpenViking 凭据。",
+      "The OpenViking admin credential is unavailable.": "OpenViking 管理凭据不可用。",
+      "The binding could not be verified. Refresh to check again.": "暂时无法验证绑定，请刷新重查。",
+      "Could not complete the OpenViking request.": "无法完成 OpenViking 操作。",
+      "Create the user and store its key in DS Bot.": "创建用户并将 Key 保存到 DS Bot。",
+      "Create and bind": "创建并绑定",
       "Starting": "正在启动",
       "Ended": "已结束",
       "View {name}’s group activity": "查看 {name} 的群活动",
@@ -3998,6 +4014,22 @@ var JA, HOST_ERRORS_JA, DSH_JA;
 var init_ja = __esm({
   "src/client/locales/ja.js"() {
     JA = {
+      "OpenViking provisioning is not configured for this Bot.": "この Bot には OpenViking のプロビジョニングが設定されていません。",
+      "Project": "プロジェクト",
+      "OpenViking user": "OpenViking ユーザー",
+      "Binding status": "連携状態",
+      "Unbound": "未連携",
+      "Bound": "連携済み",
+      "This user already exists and its key must be bound manually.": "このユーザーは既に存在します。キーを手動で連携してください。",
+      "The stored key conflicts with the configured user.": "保存済みのキーが設定されたユーザーと一致しません。",
+      "The project changed. Refresh and confirm the new project.": "プロジェクトが変更されました。更新して新しいプロジェクトを確認してください。",
+      "The credential store is read-only.": "認証情報ストアは読み取り専用です。",
+      "Could not read the OpenViking credential store.": "OpenViking の認証情報を読み取れませんでした。",
+      "The OpenViking admin credential is unavailable.": "OpenViking の管理者認証情報を利用できません。",
+      "The binding could not be verified. Refresh to check again.": "連携を確認できませんでした。更新して再確認してください。",
+      "Could not complete the OpenViking request.": "OpenViking のリクエストを完了できませんでした。",
+      "Create the user and store its key in DS Bot.": "ユーザーを作成し、キーを DS Bot に保存します。",
+      "Create and bind": "作成して連携",
       "Starting": "開始中",
       "Ended": "終了",
       "View {name}’s group activity": "{name} のグループ活動を表示",
@@ -8384,6 +8416,22 @@ var KO, HOST_ERRORS_KO, DSH_KO;
 var init_ko = __esm({
   "src/client/locales/ko.js"() {
     KO = {
+      "OpenViking provisioning is not configured for this Bot.": "이 Bot에 OpenViking 프로비저닝이 설정되어 있지 않습니다.",
+      "Project": "프로젝트",
+      "OpenViking user": "OpenViking 사용자",
+      "Binding status": "연결 상태",
+      "Unbound": "연결되지 않음",
+      "Bound": "연결됨",
+      "This user already exists and its key must be bound manually.": "이 사용자는 이미 존재합니다. 키를 수동으로 연결해야 합니다.",
+      "The stored key conflicts with the configured user.": "저장된 키가 설정된 사용자와 일치하지 않습니다.",
+      "The project changed. Refresh and confirm the new project.": "프로젝트가 변경되었습니다. 새로고침하고 새 프로젝트를 확인하세요.",
+      "The credential store is read-only.": "자격 증명 저장소가 읽기 전용입니다.",
+      "Could not read the OpenViking credential store.": "OpenViking 자격 증명을 읽을 수 없습니다.",
+      "The OpenViking admin credential is unavailable.": "OpenViking 관리자 자격 증명을 사용할 수 없습니다.",
+      "The binding could not be verified. Refresh to check again.": "연결을 확인할 수 없습니다. 새로고침하여 다시 확인하세요.",
+      "Could not complete the OpenViking request.": "OpenViking 요청을 완료할 수 없습니다.",
+      "Create the user and store its key in DS Bot.": "사용자를 만들고 키를 DS Bot에 저장합니다.",
+      "Create and bind": "생성 및 연결",
       "Starting": "시작 중",
       "Ended": "종료됨",
       "View {name}’s group activity": "{name}의 그룹 활동 보기",
@@ -12815,6 +12863,22 @@ var ES, HOST_ERRORS_ES, DSH_ES;
 var init_es = __esm({
   "src/client/locales/es.js"() {
     ES = {
+      "OpenViking provisioning is not configured for this Bot.": "El aprovisionamiento de OpenViking no está configurado para este Bot.",
+      "Project": "Proyecto",
+      "OpenViking user": "Usuario de OpenViking",
+      "Binding status": "Estado de vinculación",
+      "Unbound": "Sin vincular",
+      "Bound": "Vinculado",
+      "This user already exists and its key must be bound manually.": "El usuario ya existe. Su clave debe vincularse manualmente.",
+      "The stored key conflicts with the configured user.": "La clave guardada no corresponde al usuario configurado.",
+      "The project changed. Refresh and confirm the new project.": "El proyecto cambió. Actualiza la vista y confirma el nuevo proyecto.",
+      "The credential store is read-only.": "El almacén de credenciales es de solo lectura.",
+      "Could not read the OpenViking credential store.": "No se pudieron leer las credenciales de OpenViking.",
+      "The OpenViking admin credential is unavailable.": "La credencial de administrador de OpenViking no está disponible.",
+      "The binding could not be verified. Refresh to check again.": "No se pudo verificar la vinculación. Actualiza la vista para comprobarla de nuevo.",
+      "Could not complete the OpenViking request.": "No se pudo completar la solicitud de OpenViking.",
+      "Create the user and store its key in DS Bot.": "Crea el usuario y guarda su clave en DS Bot.",
+      "Create and bind": "Crear y vincular",
       "Starting": "Iniciando",
       "Ended": "Terminado",
       "View {name}’s group activity": "Ver la actividad de grupo de {name}",
@@ -17246,6 +17310,22 @@ var FR, HOST_ERRORS_FR, DSH_FR;
 var init_fr = __esm({
   "src/client/locales/fr.js"() {
     FR = {
+      "OpenViking provisioning is not configured for this Bot.": "Le provisionnement OpenViking n’est pas configuré pour ce Bot.",
+      "Project": "Projet",
+      "OpenViking user": "Utilisateur OpenViking",
+      "Binding status": "État de l’association",
+      "Unbound": "Non associé",
+      "Bound": "Associé",
+      "This user already exists and its key must be bound manually.": "Cet utilisateur existe déjà. Sa clé doit être associée manuellement.",
+      "The stored key conflicts with the configured user.": "La clé enregistrée ne correspond pas à l’utilisateur configuré.",
+      "The project changed. Refresh and confirm the new project.": "Le projet a changé. Actualisez la page et confirmez le nouveau projet.",
+      "The credential store is read-only.": "Le magasin d’identifiants est en lecture seule.",
+      "Could not read the OpenViking credential store.": "Impossible de lire les identifiants OpenViking.",
+      "The OpenViking admin credential is unavailable.": "L’identifiant administrateur OpenViking est indisponible.",
+      "The binding could not be verified. Refresh to check again.": "Impossible de vérifier l’association. Actualisez la page pour réessayer.",
+      "Could not complete the OpenViking request.": "La demande OpenViking a échoué.",
+      "Create the user and store its key in DS Bot.": "Créez l’utilisateur et enregistrez sa clé dans DS Bot.",
+      "Create and bind": "Créer et associer",
       "Starting": "Démarrage",
       "Ended": "Terminé",
       "View {name}’s group activity": "Voir l’activité de groupe de {name}",
@@ -21632,6 +21712,22 @@ var DE, HOST_ERRORS_DE, DSH_DE;
 var init_de = __esm({
   "src/client/locales/de.js"() {
     DE = {
+      "OpenViking provisioning is not configured for this Bot.": "Für diesen Bot ist keine OpenViking-Bereitstellung eingerichtet.",
+      "Project": "Projekt",
+      "OpenViking user": "OpenViking-Benutzer",
+      "Binding status": "Verknüpfungsstatus",
+      "Unbound": "Nicht verknüpft",
+      "Bound": "Verknüpft",
+      "This user already exists and its key must be bound manually.": "Dieser Benutzer ist bereits vorhanden. Sein Schlüssel muss manuell verknüpft werden.",
+      "The stored key conflicts with the configured user.": "Der gespeicherte Schlüssel gehört nicht zum konfigurierten Benutzer.",
+      "The project changed. Refresh and confirm the new project.": "Das Projekt hat sich geändert. Aktualisiere die Ansicht und bestätige das neue Projekt.",
+      "The credential store is read-only.": "Der Anmeldedatenspeicher ist schreibgeschützt.",
+      "Could not read the OpenViking credential store.": "Die OpenViking-Anmeldedaten konnten nicht gelesen werden.",
+      "The OpenViking admin credential is unavailable.": "Die OpenViking-Administratoranmeldedaten sind nicht verfügbar.",
+      "The binding could not be verified. Refresh to check again.": "Die Verknüpfung konnte nicht überprüft werden. Aktualisiere die Ansicht, um es erneut zu prüfen.",
+      "Could not complete the OpenViking request.": "Die OpenViking-Anfrage konnte nicht abgeschlossen werden.",
+      "Create the user and store its key in DS Bot.": "Benutzer erstellen und seinen Schlüssel in DS Bot speichern.",
+      "Create and bind": "Erstellen und verknüpfen",
       "Starting": "Wird gestartet",
       "Ended": "Beendet",
       "View {name}’s group activity": "Gruppenaktivität von {name} ansehen",
@@ -36350,6 +36446,8 @@ function teamActions({ call: call2, after, partFor, roster, ui, live, cards, hel
     deleteCapability: (name) => after(call2("capability-delete", { name })),
     approveCapability: (name) => after(call2("capability-approve", { name })),
     setBotCapability: (botId, name, attached, mode = "always") => after(call2("bot-capability", { botId, name, attached, mode })),
+    openVikingSettings: (botId) => call2("openviking-settings", { botId }),
+    bindOpenViking: (botId, projectId) => call2("openviking-bind", { botId, projectId }),
     pluginsList: (refresh = false) => call2("plugins-list", { refresh }),
     pluginsCatalogRefresh: () => call2("plugins-catalog-refresh", {}),
     pluginsInstall: (body) => after(call2("plugins-install", body)),
@@ -56085,6 +56183,86 @@ function deleteConsequences(bot, roster) {
   if (orphaned.length === 0) return [];
   return [t("{names} will have no admin.", { names: orphaned.map((room2) => room2.name).join(", ") })];
 }
+function openVikingStatusLabel(status) {
+  switch (status) {
+    case "unconfigured":
+      return t("OpenViking provisioning is not configured for this Bot.");
+    case "unbound":
+      return t("Unbound");
+    case "bound":
+      return t("Bound");
+    case "needs-manual-binding":
+      return t("This user already exists and its key must be bound manually.");
+    case "conflict":
+      return t("The stored key conflicts with the configured user.");
+    case "project-changed":
+      return t("The project changed. Refresh and confirm the new project.");
+    case "credential-store-readonly":
+      return t("The credential store is read-only.");
+    case "credential-unreadable":
+    case "credential-store-unreadable":
+    case "unreadable":
+      return t("Could not read the OpenViking credential store.");
+    case "admin-credential-unavailable":
+      return t("The OpenViking admin credential is unavailable.");
+    case "verification-unavailable":
+    case "stored-unverified":
+      return t("The binding could not be verified. Refresh to check again.");
+    default:
+      return t("Could not complete the OpenViking request.");
+  }
+}
+function OpenVikingSettings({ botId, actions, readOnly }) {
+  const [view, setView] = (0, import_react45.useState)(null);
+  const [busy, setBusy] = (0, import_react45.useState)(false);
+  const [failed, setFailed] = (0, import_react45.useState)(false);
+  const load = actions.openVikingSettings;
+  (0, import_react45.useEffect)(() => {
+    let active = true;
+    if (!readOnly && load) void load(botId).then((result) => {
+      if (active) setView(result);
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [botId, load, readOnly]);
+  if (readOnly || !load || !view && !failed) return null;
+  async function request2(bind) {
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      setView(await (bind ? actions.bindOpenViking(botId, view.projectId) : load(botId)));
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const refresh = (0, import_react45.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => void request2(false) }, t("Refresh"));
+  return (0, import_react45.createElement)(
+    SettingSection,
+    { title: "OpenViking", action: refresh },
+    view?.projectId ? (0, import_react45.createElement)(SettingRow, { label: t("Project"), hint: view.projectId }) : null,
+    view?.user ? (0, import_react45.createElement)(SettingRow, { label: t("OpenViking user"), hint: view.user }) : null,
+    (0, import_react45.createElement)(
+      SettingRow,
+      { label: t("Binding status") },
+      (0, import_react45.createElement)(
+        "span",
+        { className: "bt-set-hint", role: "status" },
+        busy ? t("Working…") : openVikingStatusLabel(failed ? void 0 : view?.status)
+      )
+    ),
+    view?.status === "unbound" && !failed ? (0, import_react45.createElement)(
+      SettingRow,
+      { label: t("Create the user and store its key in DS Bot.") },
+      (0, import_react45.createElement)("button", { type: "button", className: "bt-send bt-soft-sm", disabled: busy, onClick: () => void request2(true) }, t("Create and bind"))
+    ) : null
+  );
+}
 function BotSettingsForm({ bot, roster, actions, run: run2 }) {
   const readOnly = Boolean(roster?.readOnly);
   const [editing, setEditing] = (0, import_react45.useState)(false);
@@ -56218,6 +56396,7 @@ function BotSettingsForm({ bot, roster, actions, run: run2 }) {
       )
     ),
     (0, import_react45.createElement)(BotCapabilitiesCard, { bot, roster, actions, run: run2, Card: SettingCard, disabled: readOnly }),
+    (0, import_react45.createElement)(OpenVikingSettings, { key: bot.id, botId: bot.id, actions, readOnly }),
     (0, import_react45.createElement)(BotComputerCard, { bot, roster, actions, run: run2, Card: SettingCard, Row, disabled: readOnly }),
     roster.memory === false ? null : (0, import_react45.createElement)(MemoryCard, { bot, actions }),
     (0, import_react45.createElement)(BotSchedules, { bot, roster, actions }),

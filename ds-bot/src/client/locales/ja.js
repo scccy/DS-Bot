@@ -1,6 +1,22 @@
 // Japanese (ja) localization for DS Bot client and DSH settings namespaces.
 
 export const JA = {
+  'OpenViking provisioning is not configured for this Bot.': 'この Bot には OpenViking のプロビジョニングが設定されていません。',
+  'Project': 'プロジェクト',
+  'OpenViking user': 'OpenViking ユーザー',
+  'Binding status': '連携状態',
+  'Unbound': '未連携',
+  'Bound': '連携済み',
+  'This user already exists and its key must be bound manually.': 'このユーザーは既に存在します。キーを手動で連携してください。',
+  'The stored key conflicts with the configured user.': '保存済みのキーが設定されたユーザーと一致しません。',
+  'The project changed. Refresh and confirm the new project.': 'プロジェクトが変更されました。更新して新しいプロジェクトを確認してください。',
+  'The credential store is read-only.': '認証情報ストアは読み取り専用です。',
+  'Could not read the OpenViking credential store.': 'OpenViking の認証情報を読み取れませんでした。',
+  'The OpenViking admin credential is unavailable.': 'OpenViking の管理者認証情報を利用できません。',
+  'The binding could not be verified. Refresh to check again.': '連携を確認できませんでした。更新して再確認してください。',
+  'Could not complete the OpenViking request.': 'OpenViking のリクエストを完了できませんでした。',
+  'Create the user and store its key in DS Bot.': 'ユーザーを作成し、キーを DS Bot に保存します。',
+  'Create and bind': '作成して連携',
   'Starting': '開始中',
   'Ended': '終了',
   'View {name}’s group activity': '{name} のグループ活動を表示',

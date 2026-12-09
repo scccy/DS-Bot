@@ -1,6 +1,22 @@
 // French (fr) localization for DS Bot client and DSH settings namespaces.
 
 export const FR = {
+  'OpenViking provisioning is not configured for this Bot.': 'Le provisionnement OpenViking n’est pas configuré pour ce Bot.',
+  'Project': 'Projet',
+  'OpenViking user': 'Utilisateur OpenViking',
+  'Binding status': 'État de l’association',
+  'Unbound': 'Non associé',
+  'Bound': 'Associé',
+  'This user already exists and its key must be bound manually.': 'Cet utilisateur existe déjà. Sa clé doit être associée manuellement.',
+  'The stored key conflicts with the configured user.': 'La clé enregistrée ne correspond pas à l’utilisateur configuré.',
+  'The project changed. Refresh and confirm the new project.': 'Le projet a changé. Actualisez la page et confirmez le nouveau projet.',
+  'The credential store is read-only.': 'Le magasin d’identifiants est en lecture seule.',
+  'Could not read the OpenViking credential store.': 'Impossible de lire les identifiants OpenViking.',
+  'The OpenViking admin credential is unavailable.': 'L’identifiant administrateur OpenViking est indisponible.',
+  'The binding could not be verified. Refresh to check again.': 'Impossible de vérifier l’association. Actualisez la page pour réessayer.',
+  'Could not complete the OpenViking request.': 'La demande OpenViking a échoué.',
+  'Create the user and store its key in DS Bot.': 'Créez l’utilisateur et enregistrez sa clé dans DS Bot.',
+  'Create and bind': 'Créer et associer',
   'Starting': 'Démarrage',
   'Ended': 'Terminé',
   'View {name}’s group activity': 'Voir l’activité de groupe de {name}',

@@ -83,6 +83,8 @@ export const COMPUTER_ONLY_ENDPOINTS = new Set([
   'schedule-enable',
   'local-agent-quota',
   'local-agent-quotas',
+  'openviking-settings',
+  'openviking-bind',
 ])
 
 // The only computer-prefixed endpoints a paired phone may use. Every other computer-*

@@ -1,6 +1,22 @@
 // Spanish (es) localization for DS Bot client and DSH settings namespaces.
 
 export const ES = {
+  'OpenViking provisioning is not configured for this Bot.': 'El aprovisionamiento de OpenViking no está configurado para este Bot.',
+  'Project': 'Proyecto',
+  'OpenViking user': 'Usuario de OpenViking',
+  'Binding status': 'Estado de vinculación',
+  'Unbound': 'Sin vincular',
+  'Bound': 'Vinculado',
+  'This user already exists and its key must be bound manually.': 'El usuario ya existe. Su clave debe vincularse manualmente.',
+  'The stored key conflicts with the configured user.': 'La clave guardada no corresponde al usuario configurado.',
+  'The project changed. Refresh and confirm the new project.': 'El proyecto cambió. Actualiza la vista y confirma el nuevo proyecto.',
+  'The credential store is read-only.': 'El almacén de credenciales es de solo lectura.',
+  'Could not read the OpenViking credential store.': 'No se pudieron leer las credenciales de OpenViking.',
+  'The OpenViking admin credential is unavailable.': 'La credencial de administrador de OpenViking no está disponible.',
+  'The binding could not be verified. Refresh to check again.': 'No se pudo verificar la vinculación. Actualiza la vista para comprobarla de nuevo.',
+  'Could not complete the OpenViking request.': 'No se pudo completar la solicitud de OpenViking.',
+  'Create the user and store its key in DS Bot.': 'Crea el usuario y guarda su clave en DS Bot.',
+  'Create and bind': 'Crear y vincular',
   'Starting': 'Iniciando',
   'Ended': 'Terminado',
   'View {name}’s group activity': 'Ver la actividad de grupo de {name}',
