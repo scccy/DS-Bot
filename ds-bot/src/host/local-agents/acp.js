@@ -2240,9 +2240,8 @@ export class AcpEngine {
     if (model?.currentValue === undefined) return modelThoughtOptions
     const deadline = Date.now() + MODEL_EFFORT_PROBE_BUDGET_MS
     modelThoughtOptions.set(model.currentValue, configOptionsOf(reply.configOptions, 'thought_level')?.options ?? [])
-    for (const entry of model.options ?? []) {
-      const value = entry.value ?? entry.id
-      if (typeof value !== 'string' || modelThoughtOptions.has(value)) continue
+    for (const { id: value } of optionLeaves(model.options)) {
+      if (modelThoughtOptions.has(value)) continue
       if (target !== undefined && value !== target) continue
       const remaining = deadline - Date.now()
       if (remaining <= 0 || this.peer !== peer) break
@@ -2285,11 +2284,10 @@ export class AcpEngine {
     if (hasModelSpecificEffortEvidence(reply, thought)) return reply
     const candidates = []
     const seen = new Set()
-    for (const entry of modelOption?.options ?? []) {
-      const id = optionValueOf(entry)
-      if (id === '' || seen.has(id)) continue
+    for (const { id, name } of optionLeaves(modelOption?.options)) {
+      if (seen.has(id)) continue
       seen.add(id)
-      candidates.push({ id, name: optionNameOf(entry) })
+      candidates.push({ id, name })
     }
     if (candidates.length === 0 || reply?.sessionId === undefined) return reply
 
@@ -2542,16 +2540,38 @@ const optionValueOf = entry => String(typeof entry === 'string' ? entry : entry?
 const optionNameOf = entry => String(typeof entry === 'string' ? entry : entry?.name ?? entry?.label ?? optionValueOf(entry))
 const scalarValueOf = value => typeof value === 'string' ? value : String(value ?? '')
 
-function effortEvidenceOf(options = []) {
-  return options.map((entry) => {
-    const id = optionValueOf(entry).trim()
-    const name = optionNameOf(entry).trim()
-    return {
-      id,
-      name: name || id,
-      ...(typeof entry === 'object' && entry?.description ? { description: String(entry.description) } : {}),
+// ACP lets a select group its options: a group entry is `{ group, name, options }`
+// and only its leaves carry a selectable value. A pick must send a leaf, so every
+// walk over a select has to go through the leaves; a group's own id is its label,
+// never a choice. The label keeps the group path so two providers offering the
+// same model name stay apart.
+function optionLeaves(entries, prefix = '') {
+  const leaves = []
+  for (const entry of entries ?? []) {
+    if (typeof entry === 'string') {
+      leaves.push({ entry: { value: entry, name: entry }, id: entry, name: prefix === '' ? entry : `${prefix} · ${entry}` })
+      continue
     }
-  }).filter(entry => entry.id !== '')
+    if (entry === null || typeof entry !== 'object') continue
+    if (Array.isArray(entry.options)) {
+      const label = String(entry.name ?? entry.group ?? entry.label ?? '').trim()
+      leaves.push(...optionLeaves(entry.options, label === '' ? prefix : (prefix === '' ? label : `${prefix} · ${label}`)))
+      continue
+    }
+    const id = String(entry.id ?? entry.value ?? entry.name ?? '')
+    if (id === '') continue
+    const name = String(entry.name ?? entry.label ?? id)
+    leaves.push({ entry, id, name: prefix === '' ? name : `${prefix} · ${name}` })
+  }
+  return leaves
+}
+
+function effortEvidenceOf(options = []) {
+  return optionLeaves(options).map(({ entry, id, name }) => ({
+    id: id.trim(),
+    name: (name || id).trim(),
+    ...(typeof entry === 'object' && entry?.description ? { description: String(entry.description) } : {}),
+  })).filter(entry => entry.id !== '')
 }
 
 function upsertModelEffortEvidence(availableModels, { modelId, name, efforts, synthetic = false }) {
@@ -2624,7 +2644,7 @@ function hasModelSpecificEffortEvidence(reply, thought) {
   // The exact predicate modelsFromProbe parses on: variants count as evidence
   // when the model config itself lists their base. A looser read would skip the
   // walk for variant families the config does not even offer (OpenCode).
-  const configBases = (configOptionsOf(reply?.configOptions ?? [], 'model')?.options ?? []).map(entry => optionValueOf(entry))
+  const configBases = optionLeaves(configOptionsOf(reply?.configOptions ?? [], 'model')?.options).map(leaf => leaf.id)
   return configBases.some(base => groups.has(base))
 }
 
@@ -2640,7 +2660,7 @@ function liveEvidenceSuppressed(availableModels, configOptions, { modelId }, cat
   const groups = variantGroupsOf(entries, effortVocabulary(thought))
   if (groups.has(modelId)) return true
   const modelOption = configOptionsOf(configOptions ?? [], 'model') ?? configOptionsOf(catalogConfigOptions ?? [], 'model')
-  const configBases = (modelOption?.options ?? []).map(entry => optionValueOf(entry))
+  const configBases = optionLeaves(modelOption?.options).map(leaf => leaf.id)
   return configBases.some(base => groups.has(base))
 }
 
@@ -2679,8 +2699,8 @@ function liveModelEffortEvidence(configOptions, contextModel) {
   const modelId = scalarValueOf(model?.currentValue ?? contextId).trim()
   const efforts = effortEvidenceOf(thought?.options ?? [])
   if (modelId === '' || efforts.length === 0) return undefined
-  const own = (model?.options ?? []).find(entry => optionValueOf(entry) === modelId)
-  return { modelId, name: optionNameOf(own ?? contextName ?? modelId), efforts }
+  const own = optionLeaves(model?.options).find(leaf => leaf.id === modelId)
+  return { modelId, name: own !== undefined ? own.name : optionNameOf(contextName ?? modelId), efforts }
 }
 
 // An entry the CLI's own listing confirms is no longer a synthetic inference,
@@ -2786,9 +2806,9 @@ function mergeModelEvidence(reply, listingEntries = []) {
 // family shows at least two levels, which tells a real tier suffix from a trailing
 // word of the model's own name), and a concrete entry neither config nor family
 // explains is listed as itself.
-const normalizeThoughtOptions = options => (options ?? []).map(entry => ({
-  id: String(entry.id ?? entry.value ?? entry.name),
-  name: String(entry.name ?? entry.id ?? entry.value),
+const normalizeThoughtOptions = options => optionLeaves(options).map(({ entry, id, name }) => ({
+  id,
+  name,
   ...(entry.description ? { description: String(entry.description) } : {}),
 }))
 
@@ -2797,7 +2817,7 @@ export function modelsFromProbe(probe, { modelScopedThoughtLevels, modelThoughtO
   const available = probe?.models?.availableModels ?? []
   const thought = configOptionsOf(probe?.configOptions ?? [], 'thought_level')
   const thoughtOptions = normalizeThoughtOptions(thought?.options)
-  const configBases = (option?.options ?? []).map(entry => ({ id: String(entry.id ?? entry.value ?? entry.name), name: String(entry.name ?? entry.id ?? entry.value) }))
+  const configBases = optionLeaves(option?.options).map(({ id, name }) => ({ id, name }))
   if (modelScopedThoughtLevels && option !== undefined) {
     return configBases.map((model) => {
       const options = modelThoughtOptions?.get(model.id)
@@ -3028,8 +3048,8 @@ function contextModelOf(configOptions, sessionConfig) {
   const sessionModel = configOptionsOf(Array.isArray(sessionConfig) ? sessionConfig : [], 'model')
   const id = scalarValueOf(sessionModel?.currentValue).trim()
   if (id === '') return undefined
-  const own = (sessionModel?.options ?? []).find(entry => optionValueOf(entry) === id)
-  return { id, name: optionNameOf(own ?? id) }
+  const own = optionLeaves(sessionModel?.options).find(leaf => leaf.id === id)
+  return { id, name: own !== undefined ? own.name : optionNameOf(id) }
 }
 
 function captureConfigOrder(session) {
